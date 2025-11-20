@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { MessageCircle, Video, Palette, Sparkles, Mail, User, MessageSquare, Send, X, Users, Globe } from 'lucide-react';
+import { MessageCircle, Video, Palette, Sparkles, Mail, User, MessageSquare, Send, X, Users, Globe, Menu } from 'lucide-react';
 import logo from './assets/logo.png'
 
 export default function RenderLabSite() {
@@ -9,6 +9,7 @@ export default function RenderLabSite() {
   const [showModal, setShowModal] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [language, setLanguage] = useState('pt'); // 'pt' ou 'en'
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   // Textos em português e inglês
   const translations = {
@@ -201,6 +202,7 @@ export default function RenderLabSite() {
   const scrollToSection = (id) => {
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
     setActiveSection(id);
+    setMobileMenuOpen(false); // Fecha menu mobile ao clicar
   };
 
   const toggleLanguage = () => {
@@ -250,23 +252,24 @@ export default function RenderLabSite() {
       
       {/* NAVBAR */}
       <nav className="fixed top-0 w-full bg-slate-950/80 backdrop-blur-xl border-b border-cyan-500/20 z-50 transition-all duration-300">
-        <div className="max-w-7xl mx-auto px-6 py-4">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
               <img 
                 src={logo} 
                 alt="RenderLab Logo" 
-                className="w-10 h-10 rounded-lg object-contain"
+                className="w-8 h-8 sm:w-10 sm:h-10 rounded-lg object-contain"
               />
               <div>
-                <h1 className="text-2xl font-bold bg-gradient-to-r from-cyan-400 to-cyan-200 bg-clip-text text-transparent">
+                <h1 className="text-xl sm:text-2xl font-bold bg-gradient-to-r from-cyan-400 to-cyan-200 bg-clip-text text-transparent">
                   RenderLab
                 </h1>
-                <p className="text-xs text-gray-400">{t.subtitle}</p>
+                <p className="text-[10px] sm:text-xs text-gray-400">{t.subtitle}</p>
               </div>
             </div>
             
-            <div className="hidden md:flex gap-8 items-center">
+            {/* Desktop Menu */}
+            <div className="hidden md:flex gap-6 lg:gap-8 items-center">
               <button
                 onClick={() => setShowModal(true)}
                 className="text-sm font-medium uppercase tracking-wider transition-all duration-300 hover:text-cyan-400 text-gray-400 flex items-center gap-2"
@@ -291,7 +294,6 @@ export default function RenderLabSite() {
                 </button>
               ))}
               
-              {/* BOTÃO DE IDIOMA */}
               <button
                 onClick={toggleLanguage}
                 className="flex items-center gap-2 px-4 py-2 bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-500/30 rounded-full transition-all duration-300 group"
@@ -302,7 +304,61 @@ export default function RenderLabSite() {
                 </span>
               </button>
             </div>
+
+            {/* Mobile Menu Button + Language Toggle */}
+            <div className="flex md:hidden items-center gap-3">
+              <button
+                onClick={toggleLanguage}
+                className="flex items-center gap-1 px-3 py-1.5 bg-cyan-500/10 border border-cyan-500/30 rounded-full transition-all"
+              >
+                <Globe className="w-3.5 h-3.5 text-cyan-400" />
+                <span className="text-xs font-semibold text-cyan-400">
+                  {language === 'pt' ? 'EN' : 'PT'}
+                </span>
+              </button>
+              
+              <button
+                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                className="text-cyan-400 p-2"
+              >
+                {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+              </button>
+            </div>
           </div>
+
+          {/* Mobile Menu Dropdown */}
+          {mobileMenuOpen && (
+            <div className="md:hidden mt-4 pb-4 space-y-3 border-t border-cyan-500/20 pt-4">
+              <button
+                onClick={() => {
+                  setShowModal(true);
+                  setMobileMenuOpen(false);
+                }}
+                className="w-full text-left px-4 py-3 text-sm font-medium uppercase tracking-wider text-gray-400 hover:text-cyan-400 hover:bg-cyan-500/10 rounded-lg transition-all flex items-center gap-2"
+              >
+                <Users className="w-4 h-4" />
+                {t.nav.whoWeAre}
+              </button>
+              {[
+                { id: 'sobre', label: t.nav.about },
+                { id: 'servicos', label: t.nav.services },
+                { id: 'portfolio', label: t.nav.portfolio },
+                { id: 'contato', label: t.nav.contact }
+              ].map((section) => (
+                <button
+                  key={section.id}
+                  onClick={() => scrollToSection(section.id)}
+                  className={`w-full text-left px-4 py-3 text-sm font-medium uppercase tracking-wider transition-all rounded-lg ${
+                    activeSection === section.id 
+                      ? 'text-cyan-400 bg-cyan-500/10' 
+                      : 'text-gray-400 hover:text-cyan-400 hover:bg-cyan-500/10'
+                  }`}
+                >
+                  {section.label}
+                </button>
+              ))}
+            </div>
+          )}
         </div>
       </nav>
 
@@ -389,19 +445,19 @@ export default function RenderLabSite() {
       {/* HERO + SOBRE */}
       <section
         id="sobre"
-        className={`min-h-screen flex items-center justify-center px-6 pt-32 transition-all duration-1000 ${
+        className={`min-h-screen flex items-center justify-center px-4 sm:px-6 pt-32 sm:pt-40 transition-all duration-1000 ${
           isVisible.sobre ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
         }`}
       >
-        <div className="max-w-5xl text-center space-y-8">
+        <div className="max-w-5xl text-center space-y-6 sm:space-y-8">
           <div className="inline-block">
-            <div className="flex items-center gap-2 bg-cyan-500/10 border border-cyan-500/30 rounded-full px-6 py-2 mb-8">
-              <Sparkles className="w-4 h-4 text-cyan-400" />
-              <span className="text-sm text-cyan-400 font-medium">{t.tagline}</span>
+            <div className="flex items-center gap-2 bg-cyan-500/10 border border-cyan-500/30 rounded-full px-4 sm:px-6 py-2 mb-6 sm:mb-8">
+              <Sparkles className="w-3 h-3 sm:w-4 sm:h-4 text-cyan-400" />
+              <span className="text-xs sm:text-sm text-cyan-400 font-medium">{t.tagline}</span>
             </div>
           </div>
           
-          <h2 className="text-6xl md:text-7xl font-bold leading-tight">
+          <h2 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-tight px-2">
             {t.hero.title1}{' '}
             <span className="bg-gradient-to-r from-cyan-400 via-cyan-300 to-cyan-500 bg-clip-text text-transparent animate-pulse">
               {t.hero.title2}
@@ -409,20 +465,20 @@ export default function RenderLabSite() {
             <br />{t.hero.title3}
           </h2>
           
-          <p className="text-xl text-gray-400 max-w-3xl mx-auto leading-relaxed">
+          <p className="text-base sm:text-lg md:text-xl text-gray-400 max-w-3xl mx-auto leading-relaxed px-4">
             {t.hero.description}
           </p>
 
-          <div className="flex gap-4 justify-center pt-8">
+          <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center pt-6 sm:pt-8 px-4">
             <button
               onClick={() => scrollToSection('contato')}
-              className="bg-gradient-to-r from-cyan-500 to-cyan-400 text-slate-950 px-8 py-4 rounded-full font-bold text-lg hover:shadow-lg hover:shadow-cyan-500/50 hover:scale-105 transition-all duration-300"
+              className="bg-gradient-to-r from-cyan-500 to-cyan-400 text-slate-950 px-6 sm:px-8 py-3 sm:py-4 rounded-full font-bold text-base sm:text-lg hover:shadow-lg hover:shadow-cyan-500/50 hover:scale-105 transition-all duration-300"
             >
               {t.hero.cta1}
             </button>
             <button
               onClick={() => scrollToSection('portfolio')}
-              className="border-2 border-cyan-500/50 text-cyan-400 px-8 py-4 rounded-full font-bold text-lg hover:bg-cyan-500/10 hover:border-cyan-400 transition-all duration-300"
+              className="border-2 border-cyan-500/50 text-cyan-400 px-6 sm:px-8 py-3 sm:py-4 rounded-full font-bold text-base sm:text-lg hover:bg-cyan-500/10 hover:border-cyan-400 transition-all duration-300"
             >
               {t.hero.cta2}
             </button>
@@ -433,19 +489,19 @@ export default function RenderLabSite() {
       {/* SERVIÇOS */}
       <section
         id="servicos"
-        className={`min-h-screen flex items-center justify-center px-6 py-20 transition-all duration-1000 delay-200 ${
+        className={`min-h-screen flex items-center justify-center px-4 sm:px-6 py-16 sm:py-20 transition-all duration-1000 delay-200 ${
           isVisible.servicos ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
         }`}
       >
         <div className="max-w-7xl w-full">
-          <div className="text-center mb-16">
-            <h3 className="text-5xl font-bold mb-4 bg-gradient-to-r from-cyan-400 to-cyan-200 bg-clip-text text-transparent">
+          <div className="text-center mb-12 sm:mb-16">
+            <h3 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-3 sm:mb-4 bg-gradient-to-r from-cyan-400 to-cyan-200 bg-clip-text text-transparent px-4">
               {t.services.title}
             </h3>
-            <p className="text-gray-400 text-lg">{t.services.subtitle}</p>
+            <p className="text-gray-400 text-base sm:text-lg px-4">{t.services.subtitle}</p>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-8">
+          <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-6 sm:gap-8">
             {[
               {
                 icon: Video,
@@ -468,17 +524,17 @@ export default function RenderLabSite() {
             ].map((service, i) => (
               <div
                 key={i}
-                className="group relative bg-slate-900/50 backdrop-blur-sm border border-cyan-500/20 rounded-2xl p-8 hover:border-cyan-400/50 transition-all duration-500 hover:scale-105 hover:shadow-2xl hover:shadow-cyan-500/20"
+                className="group relative bg-slate-900/50 backdrop-blur-sm border border-cyan-500/20 rounded-2xl p-6 sm:p-8 hover:border-cyan-400/50 transition-all duration-500 hover:scale-105 hover:shadow-2xl hover:shadow-cyan-500/20"
               >
-                <div className={`w-16 h-16 bg-gradient-to-br ${service.color} rounded-xl flex items-center justify-center mb-6 group-hover:rotate-12 transition-transform duration-500`}>
-                  <service.icon className="w-8 h-8 text-white" />
+                <div className={`w-12 h-12 sm:w-16 sm:h-16 bg-gradient-to-br ${service.color} rounded-xl flex items-center justify-center mb-4 sm:mb-6 group-hover:rotate-12 transition-transform duration-500`}>
+                  <service.icon className="w-6 h-6 sm:w-8 sm:h-8 text-white" />
                 </div>
                 
-                <h4 className="text-2xl font-bold text-cyan-400 mb-4 group-hover:text-cyan-300 transition-colors">
+                <h4 className="text-xl sm:text-2xl font-bold text-cyan-400 mb-3 sm:mb-4 group-hover:text-cyan-300 transition-colors">
                   {service.title}
                 </h4>
                 
-                <p className="text-gray-400 leading-relaxed">
+                <p className="text-sm sm:text-base text-gray-400 leading-relaxed">
                   {service.desc}
                 </p>
 
@@ -492,19 +548,19 @@ export default function RenderLabSite() {
       {/* PORTFÓLIO */}
       <section
         id="portfolio"
-        className={`min-h-screen flex items-center justify-center px-6 py-20 transition-all duration-1000 delay-300 ${
+        className={`min-h-screen flex items-center justify-center px-4 sm:px-6 py-16 sm:py-20 transition-all duration-1000 delay-300 ${
           isVisible.portfolio ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
         }`}
       >
         <div className="max-w-[1600px] w-full">
-          <div className="text-center mb-16">
-            <h3 className="text-5xl font-bold mb-4 bg-gradient-to-r from-cyan-400 to-cyan-200 bg-clip-text text-transparent">
+          <div className="text-center mb-12 sm:mb-16">
+            <h3 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-3 sm:mb-4 bg-gradient-to-r from-cyan-400 to-cyan-200 bg-clip-text text-transparent px-4">
               {t.portfolio.title}
             </h3>
-            <p className="text-gray-400 text-lg">{t.portfolio.subtitle}</p>
+            <p className="text-gray-400 text-base sm:text-lg px-4">{t.portfolio.subtitle}</p>
           </div>
 
-          <div className="relative rounded-3xl overflow-hidden border-2 border-cyan-500/40 shadow-2xl shadow-cyan-500/20 hover:border-cyan-400/60 hover:shadow-cyan-500/40 transition-all duration-500 group">
+          <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden border-2 border-cyan-500/40 shadow-2xl shadow-cyan-500/20 hover:border-cyan-400/60 hover:shadow-cyan-500/40 transition-all duration-500 group">
             <div className="relative w-full pb-[56.25%]">
               <iframe
                 className="absolute top-0 left-0 w-full h-full"
@@ -522,51 +578,51 @@ export default function RenderLabSite() {
       {/* CONTATO */}
       <section
         id="contato"
-        className={`min-h-screen flex items-center justify-center px-6 py-20 transition-all duration-1000 delay-400 ${
+        className={`min-h-screen flex items-center justify-center px-4 sm:px-6 py-16 sm:py-20 transition-all duration-1000 delay-400 ${
           isVisible.contato ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
         }`}
       >
         <div className="max-w-2xl w-full">
-          <div className="text-center mb-12">
-            <h3 className="text-5xl font-bold mb-4 bg-gradient-to-r from-cyan-400 to-cyan-200 bg-clip-text text-transparent">
+          <div className="text-center mb-8 sm:mb-12">
+            <h3 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-3 sm:mb-4 bg-gradient-to-r from-cyan-400 to-cyan-200 bg-clip-text text-transparent px-4">
               {t.contact.title}
             </h3>
-            <p className="text-gray-400 text-lg">{t.contact.subtitle}</p>
+            <p className="text-gray-400 text-base sm:text-lg px-4">{t.contact.subtitle}</p>
           </div>
 
-          <div className="bg-slate-900/50 backdrop-blur-sm border border-cyan-500/20 rounded-3xl p-8 space-y-6">
+          <div className="bg-slate-900/50 backdrop-blur-sm border border-cyan-500/20 rounded-2xl sm:rounded-3xl p-6 sm:p-8 space-y-5 sm:space-y-6">
             <div className="relative">
-              <User className="absolute left-4 top-4 w-5 h-5 text-cyan-400" />
+              <User className="absolute left-3 sm:left-4 top-3 sm:top-4 w-4 h-4 sm:w-5 sm:h-5 text-cyan-400" />
               <input
                 type="text"
                 placeholder={t.contact.namePlaceholder}
                 value={formData.nome}
                 onChange={(e) => setFormData({ ...formData, nome: e.target.value })}
-                className="w-full bg-slate-950/50 border border-cyan-500/30 rounded-xl pl-12 pr-4 py-4 text-white placeholder-gray-500 focus:border-cyan-400 focus:outline-none focus:ring-2 focus:ring-cyan-400/20 transition-all"
+                className="w-full bg-slate-950/50 border border-cyan-500/30 rounded-xl pl-10 sm:pl-12 pr-3 sm:pr-4 py-3 sm:py-4 text-sm sm:text-base text-white placeholder-gray-500 focus:border-cyan-400 focus:outline-none focus:ring-2 focus:ring-cyan-400/20 transition-all"
                 required
               />
             </div>
 
             <div className="relative">
-              <Mail className="absolute left-4 top-4 w-5 h-5 text-cyan-400" />
+              <Mail className="absolute left-3 sm:left-4 top-3 sm:top-4 w-4 h-4 sm:w-5 sm:h-5 text-cyan-400" />
               <input
                 type="email"
                 placeholder={t.contact.emailPlaceholder}
                 value={formData.email}
                 onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                className="w-full bg-slate-950/50 border border-cyan-500/30 rounded-xl pl-12 pr-4 py-4 text-white placeholder-gray-500 focus:border-cyan-400 focus:outline-none focus:ring-2 focus:ring-cyan-400/20 transition-all"
+                className="w-full bg-slate-950/50 border border-cyan-500/30 rounded-xl pl-10 sm:pl-12 pr-3 sm:pr-4 py-3 sm:py-4 text-sm sm:text-base text-white placeholder-gray-500 focus:border-cyan-400 focus:outline-none focus:ring-2 focus:ring-cyan-400/20 transition-all"
                 required
               />
             </div>
 
             <div className="relative">
-              <MessageSquare className="absolute left-4 top-4 w-5 h-5 text-cyan-400" />
+              <MessageSquare className="absolute left-3 sm:left-4 top-3 sm:top-4 w-4 h-4 sm:w-5 sm:h-5 text-cyan-400" />
               <textarea
                 placeholder={t.contact.messagePlaceholder}
                 value={formData.mensagem}
                 onChange={(e) => setFormData({ ...formData, mensagem: e.target.value })}
                 rows={5}
-                className="w-full bg-slate-950/50 border border-cyan-500/30 rounded-xl pl-12 pr-4 py-4 text-white placeholder-gray-500 focus:border-cyan-400 focus:outline-none focus:ring-2 focus:ring-cyan-400/20 transition-all resize-none"
+                className="w-full bg-slate-950/50 border border-cyan-500/30 rounded-xl pl-10 sm:pl-12 pr-3 sm:pr-4 py-3 sm:py-4 text-sm sm:text-base text-white placeholder-gray-500 focus:border-cyan-400 focus:outline-none focus:ring-2 focus:ring-cyan-400/20 transition-all resize-none"
                 required
               />
             </div>
@@ -574,13 +630,13 @@ export default function RenderLabSite() {
             <button
               onClick={handleSubmit}
               disabled={isSubmitting}
-              className="w-full bg-gradient-to-r from-cyan-500 to-cyan-400 text-slate-950 py-4 rounded-xl font-bold text-lg hover:shadow-lg hover:shadow-cyan-500/50 hover:scale-[1.02] transition-all duration-300 flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full bg-gradient-to-r from-cyan-500 to-cyan-400 text-slate-950 py-3 sm:py-4 rounded-xl font-bold text-base sm:text-lg hover:shadow-lg hover:shadow-cyan-500/50 hover:scale-[1.02] transition-all duration-300 flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {isSubmitting ? (
                 <>{t.contact.sending}</>
               ) : (
                 <>
-                  <Send className="w-5 h-5" />
+                  <Send className="w-4 h-4 sm:w-5 sm:h-5" />
                   {t.contact.sendButton}
                 </>
               )}
@@ -592,16 +648,16 @@ export default function RenderLabSite() {
       {/* BOTÃO WHATSAPP FLUTUANTE */}
       <button
         onClick={handleWhatsApp}
-        className="fixed bottom-8 right-8 bg-gradient-to-br from-green-500 to-green-600 text-white p-5 rounded-full shadow-2xl shadow-green-500/50 hover:scale-110 hover:shadow-green-500/70 transition-all duration-300 z-50 group animate-bounce"
+        className="fixed bottom-6 right-6 sm:bottom-8 sm:right-8 bg-gradient-to-br from-green-500 to-green-600 text-white p-4 sm:p-5 rounded-full shadow-2xl shadow-green-500/50 hover:scale-110 hover:shadow-green-500/70 transition-all duration-300 z-50 group animate-bounce"
       >
-        <MessageCircle className="w-7 h-7" />
-        <span className="absolute right-full mr-4 top-1/2 -translate-y-1/2 bg-slate-900 text-white px-4 py-2 rounded-lg text-sm font-medium whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
+        <MessageCircle className="w-6 h-6 sm:w-7 sm:h-7" />
+        <span className="hidden sm:block absolute right-full mr-4 top-1/2 -translate-y-1/2 bg-slate-900 text-white px-4 py-2 rounded-lg text-sm font-medium whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
           {t.whatsapp}
         </span>
       </button>
 
       {/* FOOTER */}
-      <footer className="border-t border-cyan-500/20 py-8 text-center text-gray-400 text-sm">
+      <footer className="border-t border-cyan-500/20 py-6 sm:py-8 text-center text-gray-400 text-xs sm:text-sm px-4">
         <p>
           © 2025 <span className="text-cyan-400 font-bold">RenderLab</span> — {t.footer}
         </p>

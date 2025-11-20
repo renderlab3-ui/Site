@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { MessageCircle, Video, Palette, Sparkles, Mail, User, MessageSquare, Send, X, Users } from 'lucide-react';
+import { MessageCircle, Video, Palette, Sparkles, Mail, User, MessageSquare, Send, X, Users, Globe } from 'lucide-react';
 import logo from './assets/logo.png'
 
 export default function RenderLabSite() {
@@ -8,6 +8,175 @@ export default function RenderLabSite() {
   const [isVisible, setIsVisible] = useState({});
   const [showModal, setShowModal] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [language, setLanguage] = useState('pt'); // 'pt' ou 'en'
+
+  // Textos em português e inglês
+  const translations = {
+    pt: {
+      nav: {
+        whoWeAre: 'Quem Somos',
+        about: 'sobre',
+        services: 'serviços',
+        portfolio: 'portfólio',
+        contact: 'contato'
+      },
+      subtitle: 'Edição de vídeo profissional',
+      tagline: 'A empresa de edição mais versátil do Brasil',
+      hero: {
+        title1: 'Transformamos',
+        title2: 'ideias',
+        title3: 'em vídeos incríveis',
+        description: 'Na RenderLab, unimos criatividade, técnica e precisão para transformar vídeos comuns em obras audiovisuais que capturam atenção, comunicam emoção e elevam sua marca a outro nível.',
+        cta1: 'Solicitar Orçamento',
+        cta2: 'Ver Portfólio'
+      },
+      services: {
+        title: 'Nossos Serviços',
+        subtitle: 'Soluções completas para suas necessidades audiovisuais',
+        service1: {
+          title: 'Edição Profissional',
+          desc: 'Cortes precisos, transições fluidas e narrativa envolvente. Transformamos horas de conteúdo bruto em vídeos que prendem a atenção do início ao fim.'
+        },
+        service2: {
+          title: 'Versatilidade',
+          desc: 'Edições em diferentes estilos, Engraçado? Empresarial? Informativo? você escolhe!'
+        },
+        service3: {
+          title: 'Motion Design',
+          desc: 'Animações sofisticadas, efeitos visuais impactantes e elementos gráficos que dão vida à sua marca e elevam o impacto do seu conteúdo.'
+        }
+      },
+      portfolio: {
+        title: 'Portfólio',
+        subtitle: 'Veja nosso trabalho em ação'
+      },
+      contact: {
+        title: 'Entre em Contato',
+        subtitle: 'Vamos transformar sua visão em realidade',
+        namePlaceholder: 'Seu nome',
+        emailPlaceholder: 'Seu e-mail',
+        messagePlaceholder: 'Sua mensagem',
+        sendButton: 'Enviar Mensagem',
+        sending: 'Enviando...',
+        successMessage: 'Mensagem enviada com sucesso, {nome}! Em breve entraremos em contato.',
+        errorMessage: 'Ops! Algo deu errado. Tente novamente.'
+      },
+      whatsapp: 'Fale conosco no WhatsApp',
+      footer: 'A empresa de edição mais versátil do Brasil',
+      modal: {
+        title: 'Nossa História',
+        section1: {
+          title: 'Como Tudo Começou',
+          text: 'A RenderLab nasceu da paixão de um grupo de criadores que acreditava que cada vídeo tem o poder de contar uma história única. Somos um time formado por editores e designers que, ao longo dos anos, atuaram em diferentes áreas como televisão, canais de YouTube, produtoras e projetos independentes. Depois de muitas experiências, percebemos que juntos poderíamos criar a empresa de edição mais versátil do Brasil, unindo conhecimento técnico e criatividade em um só lugar.\n\nA RenderLab surgiu em um pequeno espaço improvisado, onde trabalhávamos até tarde para entregar projetos que nos desafiavam e faziam nossa equipe crescer a cada dia. Foi nesse período que desenvolvemos nosso estilo, nossa organização e o jeito de trabalhar que carregamos até hoje.\n\nAtualmente, quem chega até nós encontra uma equipe comprometida com a clareza da narrativa, com a estética e com o cuidado em cada frame. Nosso objetivo é transformar ideias em vídeos bem elaborados, diretos e visualmente marcantes. Aqui, tratamos cada projeto com atenção real, porque acreditamos que boas histórias merecem ser apresentadas da melhor forma possível.'
+        },
+        section2: {
+          title: 'Nossa Missão',
+          text: 'Transformar ideias em experiências audiovisuais memoráveis. Acreditamos que edição de vídeo não é apenas sobre cortar e colar, é sobre criar emoção, transmitir mensagens poderosas e elevar marcas através da arte da narrativa visual.'
+        },
+        section3: {
+          title: 'O Que Nos Diferencia',
+          items: [
+            { title: 'Versatilidade Total', desc: 'Desde vídeos corporativos até conteúdo criativo para redes sociais — dominamos todos os estilos.' },
+            { title: 'Atenção aos Detalhes', desc: 'Cada segundo conta. Trabalhamos com precisão milimétrica para garantir perfeição visual.' },
+            { title: 'Tecnologia de Ponta', desc: 'Utilizamos as melhores ferramentas e técnicas para entregar resultados profissionais.' },
+            { title: 'Paixão Genuína', desc: 'Não é só trabalho — é amor pela arte audiovisual em cada projeto que tocamos.' }
+          ]
+        },
+        section4: {
+          title: 'Hoje',
+          text: 'Hoje, a RenderLab é reconhecida como uma das empresas de edição mais versáteis do Brasil. Atendemos clientes de diversos segmentos, sempre com o mesmo compromisso que tínhamos no início: entregar excelência e superar expectativas.'
+        },
+        cta: {
+          title: 'Faça Parte da Nossa História',
+          subtitle: 'Estamos prontos para transformar seu próximo projeto em algo extraordinário.',
+          button: 'Entre em Contato'
+        }
+      }
+    },
+    en: {
+      nav: {
+        whoWeAre: 'Who We Are',
+        about: 'about',
+        services: 'services',
+        portfolio: 'portfolio',
+        contact: 'contact'
+      },
+      subtitle: 'Professional video editing',
+      tagline: "Brazil's most versatile editing company",
+      hero: {
+        title1: 'We transform',
+        title2: 'ideas',
+        title3: 'into amazing videos',
+        description: 'At RenderLab, we combine creativity, technique, and precision to transform ordinary videos into audiovisual works that capture attention, communicate emotion, and elevate your brand to another level.',
+        cta1: 'Request Quote',
+        cta2: 'View Portfolio'
+      },
+      services: {
+        title: 'Our Services',
+        subtitle: 'Complete solutions for your audiovisual needs',
+        service1: {
+          title: 'Professional Editing',
+          desc: 'Precise cuts, smooth transitions, and engaging narrative. We transform hours of raw content into videos that hold attention from start to finish.'
+        },
+        service2: {
+          title: 'Versatility',
+          desc: 'Editing in different styles. Funny? Corporate? Informative? You choose!'
+        },
+        service3: {
+          title: 'Motion Design',
+          desc: 'Sophisticated animations, impactful visual effects, and graphic elements that bring your brand to life and elevate your content impact.'
+        }
+      },
+      portfolio: {
+        title: 'Portfolio',
+        subtitle: 'See our work in action'
+      },
+      contact: {
+        title: 'Get In Touch',
+        subtitle: "Let's turn your vision into reality",
+        namePlaceholder: 'Your name',
+        emailPlaceholder: 'Your email',
+        messagePlaceholder: 'Your message',
+        sendButton: 'Send Message',
+        sending: 'Sending...',
+        successMessage: 'Message sent successfully, {nome}! We will contact you soon.',
+        errorMessage: 'Oops! Something went wrong. Please try again.'
+      },
+      whatsapp: 'Contact us on WhatsApp',
+      footer: "Brazil's most versatile editing company",
+      modal: {
+        title: 'Our Story',
+        section1: {
+          title: 'How It All Started',
+          text: 'RenderLab was born from the passion of a group of creators who believed that every video has the power to tell a unique story. We are a team of editors and designers who, over the years, have worked in different areas such as television, YouTube channels, production companies, and independent projects. After many experiences, we realized that together we could create the most versatile editing company in Brazil, combining technical knowledge and creativity in one place.\n\nRenderLab emerged in a small improvised space, where we worked late to deliver projects that challenged us and made our team grow every day. It was during this period that we developed our style, our organization, and the way of working that we carry to this day.\n\nCurrently, those who come to us find a team committed to narrative clarity, aesthetics, and care in every frame. Our goal is to transform ideas into well-crafted, direct, and visually striking videos. Here, we treat each project with real attention, because we believe that good stories deserve to be presented in the best possible way.'
+        },
+        section2: {
+          title: 'Our Mission',
+          text: 'Transform ideas into memorable audiovisual experiences. We believe that video editing is not just about cutting and pasting — it is about creating emotion, transmitting powerful messages, and elevating brands through the art of visual storytelling.'
+        },
+        section3: {
+          title: 'What Sets Us Apart',
+          items: [
+            { title: 'Total Versatility', desc: 'From corporate videos to creative content for social media — we master all styles.' },
+            { title: 'Attention to Detail', desc: 'Every second counts. We work with millimetric precision to ensure visual perfection.' },
+            { title: 'Cutting-Edge Technology', desc: 'We use the best tools and techniques to deliver professional results.' },
+            { title: 'Genuine Passion', desc: "It's not just work — it's love for audiovisual art in every project we touch." }
+          ]
+        },
+        section4: {
+          title: 'Today',
+          text: 'Today, RenderLab is recognized as one of the most versatile editing companies in Brazil. We serve clients from various segments, always with the same commitment we had at the beginning: delivering excellence and exceeding expectations.'
+        },
+        cta: {
+          title: 'Be Part of Our Story',
+          subtitle: 'We are ready to transform your next project into something extraordinary.',
+          button: 'Get In Touch'
+        }
+      }
+    }
+  };
+
+  const t = translations[language];
 
   // Animação de scroll
   useEffect(() => {
@@ -34,12 +203,15 @@ export default function RenderLabSite() {
     setActiveSection(id);
   };
 
+  const toggleLanguage = () => {
+    setLanguage(language === 'pt' ? 'en' : 'pt');
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     setIsSubmitting(true);
 
     try {
-      // SUBSTITUA 'SEU_FORM_ID' pelo ID do seu formulário Formspree
       const response = await fetch('https://formspree.io/f/myzojzjk', {
         method: 'POST',
         headers: {
@@ -53,21 +225,24 @@ export default function RenderLabSite() {
       });
 
       if (response.ok) {
-        alert(`Mensagem enviada com sucesso, ${formData.nome}! Em breve entraremos em contato.`);
+        alert(t.contact.successMessage.replace('{nome}', formData.nome));
         setFormData({ nome: '', email: '', mensagem: '' });
       } else {
-        alert('Ops! Algo deu errado. Tente novamente.');
+        alert(t.contact.errorMessage);
       }
     } catch (error) {
       console.error('Erro ao enviar:', error);
-      alert('Erro ao enviar mensagem. Verifique sua conexão.');
+      alert(t.contact.errorMessage);
     } finally {
       setIsSubmitting(false);
     }
   };
 
   const handleWhatsApp = () => {
-    window.open('https://wa.me/554792168315?text=Olá! Gostaria de solicitar um orçamento.', '_blank');
+    const message = language === 'pt' 
+      ? 'Olá! Gostaria de solicitar um orçamento.' 
+      : 'Hello! I would like to request a quote.';
+    window.open(`https://wa.me/554792168315?text=${encodeURIComponent(message)}`, '_blank');
   };
 
   return (
@@ -87,23 +262,23 @@ export default function RenderLabSite() {
                 <h1 className="text-2xl font-bold bg-gradient-to-r from-cyan-400 to-cyan-200 bg-clip-text text-transparent">
                   RenderLab
                 </h1>
-                <p className="text-xs text-gray-400">Edição de vídeo profissional</p>
+                <p className="text-xs text-gray-400">{t.subtitle}</p>
               </div>
             </div>
             
-            <div className="hidden md:flex gap-8">
+            <div className="hidden md:flex gap-8 items-center">
               <button
                 onClick={() => setShowModal(true)}
                 className="text-sm font-medium uppercase tracking-wider transition-all duration-300 hover:text-cyan-400 text-gray-400 flex items-center gap-2"
               >
                 <Users className="w-4 h-4" />
-                Quem Somos
+                {t.nav.whoWeAre}
               </button>
               {[
-                { id: 'sobre', label: 'sobre' },
-                { id: 'servicos', label: 'serviços' },
-                { id: 'portfolio', label: 'portfólio' },
-                { id: 'contato', label: 'contato' }
+                { id: 'sobre', label: t.nav.about },
+                { id: 'servicos', label: t.nav.services },
+                { id: 'portfolio', label: t.nav.portfolio },
+                { id: 'contato', label: t.nav.contact }
               ].map((section) => (
                 <button
                   key={section.id}
@@ -115,6 +290,17 @@ export default function RenderLabSite() {
                   {section.label}
                 </button>
               ))}
+              
+              {/* BOTÃO DE IDIOMA */}
+              <button
+                onClick={toggleLanguage}
+                className="flex items-center gap-2 px-4 py-2 bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-500/30 rounded-full transition-all duration-300 group"
+              >
+                <Globe className="w-4 h-4 text-cyan-400" />
+                <span className="text-sm font-semibold text-cyan-400">
+                  {language === 'pt' ? 'EN' : 'PT'}
+                </span>
+              </button>
             </div>
           </div>
         </div>
@@ -125,14 +311,13 @@ export default function RenderLabSite() {
         <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-[100] flex items-center justify-center p-6 animate-fadeIn">
           <div className="bg-gradient-to-br from-slate-900 to-slate-950 border-2 border-cyan-500/30 rounded-3xl max-w-5xl w-full max-h-[90vh] overflow-y-auto shadow-2xl shadow-cyan-500/20 animate-scaleIn">
             
-            {/* Header do Modal */}
             <div className="sticky top-0 bg-slate-950/95 backdrop-blur-xl border-b border-cyan-500/20 p-6 flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <div className="w-12 h-12 bg-gradient-to-br from-cyan-500 to-cyan-600 rounded-xl flex items-center justify-center">
                   <Users className="w-7 h-7 text-white" />
                 </div>
                 <h2 className="text-3xl font-bold bg-gradient-to-r from-cyan-400 to-cyan-200 bg-clip-text text-transparent">
-                  Nossa História
+                  {t.modal.title}
                 </h2>
               </div>
               <button
@@ -143,88 +328,49 @@ export default function RenderLabSite() {
               </button>
             </div>
 
-            {/* Conteúdo do Modal */}
             <div className="p-8 space-y-8">
-              
-              {/* Seção 1 */}
               <div className="space-y-4">
-                <h3 className="text-2xl font-bold text-cyan-400">Como Tudo Começou</h3>
-                <p className="text-gray-300 leading-relaxed text-lg">
-                  A <span className="text-cyan-400 font-semibold">RenderLab</span> nasceu da paixão de um grupo de criadores que acreditava
-que cada vídeo tem o poder de contar uma história única. Somos um time formado por editores e designers que, ao longo dos anos, atuaram em diferentes áreas como televisão, canais de YouTube, produtoras e projetos independentes. Depois de muitas experiências, percebemos que juntos poderíamos criar a empresa de edição mais versátil do Brasil, unindo conhecimento técnico e criatividade em um só lugar.
-
-A RenderLab surgiu em um pequeno espaço improvisado, onde trabalhávamos até tarde para entregar projetos que nos desafiavam e faziam nossa equipe crescer a cada dia. Foi nesse período que desenvolvemos nosso estilo, nossa organização e o jeito de trabalhar que carregamos até hoje.
-
-Atualmente, quem chega até nós encontra uma equipe comprometida com a clareza da narrativa, com a estética e com o cuidado em cada frame. Nosso objetivo é transformar ideias em vídeos bem elaborados, diretos e visualmente marcantes. Aqui, tratamos cada projeto com atenção real, porque acreditamos que boas histórias merecem ser apresentadas da melhor forma possível.
+                <h3 className="text-2xl font-bold text-cyan-400">{t.modal.section1.title}</h3>
+                <p className="text-gray-300 leading-relaxed text-lg whitespace-pre-line">
+                  {t.modal.section1.text}
                 </p>
               </div>
 
-              {/* Divisor */}
               <div className="h-px bg-gradient-to-r from-transparent via-cyan-500/50 to-transparent"></div>
 
-              {/* Seção 2 */}
               <div className="space-y-4">
-                <h3 className="text-2xl font-bold text-cyan-400">Nossa Missão</h3>
+                <h3 className="text-2xl font-bold text-cyan-400">{t.modal.section2.title}</h3>
                 <p className="text-gray-300 leading-relaxed text-lg">
-                  Transformar ideias em experiências audiovisuais memoráveis. Acreditamos que edição de vídeo 
-                  não é apenas sobre cortar e colar, é sobre criar emoção, transmitir mensagens poderosas e 
-                  elevar marcas através da arte da narrativa visual.
+                  {t.modal.section2.text}
                 </p>
               </div>
 
-              {/* Divisor */}
               <div className="h-px bg-gradient-to-r from-transparent via-cyan-500/50 to-transparent"></div>
 
-              {/* Seção 3 */}
               <div className="space-y-4">
-                <h3 className="text-2xl font-bold text-cyan-400">O Que Nos Diferencia</h3>
+                <h3 className="text-2xl font-bold text-cyan-400">{t.modal.section3.title}</h3>
                 <div className="grid md:grid-cols-2 gap-6">
-                  <div className="bg-slate-950/50 border border-cyan-500/20 rounded-xl p-6 hover:border-cyan-400/40 transition-all">
-                    <h4 className="text-xl font-semibold text-cyan-300 mb-3">Versatilidade Total</h4>
-                    <p className="text-gray-400">
-                      Desde vídeos corporativos até conteúdo criativo para redes sociais — dominamos todos os estilos.
-                    </p>
-                  </div>
-                  <div className="bg-slate-950/50 border border-cyan-500/20 rounded-xl p-6 hover:border-cyan-400/40 transition-all">
-                    <h4 className="text-xl font-semibold text-cyan-300 mb-3">Atenção aos Detalhes</h4>
-                    <p className="text-gray-400">
-                      Cada segundo conta. Trabalhamos com precisão milimétrica para garantir perfeição visual.
-                    </p>
-                  </div>
-                  <div className="bg-slate-950/50 border border-cyan-500/20 rounded-xl p-6 hover:border-cyan-400/40 transition-all">
-                    <h4 className="text-xl font-semibold text-cyan-300 mb-3">Tecnologia de Ponta</h4>
-                    <p className="text-gray-400">
-                      Utilizamos as melhores ferramentas e técnicas para entregar resultados profissionais.
-                    </p>
-                  </div>
-                  <div className="bg-slate-950/50 border border-cyan-500/20 rounded-xl p-6 hover:border-cyan-400/40 transition-all">
-                    <h4 className="text-xl font-semibold text-cyan-300 mb-3">Paixão Genuína</h4>
-                    <p className="text-gray-400">
-                      Não é só trabalho — é amor pela arte audiovisual em cada projeto que tocamos.
-                    </p>
-                  </div>
+                  {t.modal.section3.items.map((item, i) => (
+                    <div key={i} className="bg-slate-950/50 border border-cyan-500/20 rounded-xl p-6 hover:border-cyan-400/40 transition-all">
+                      <h4 className="text-xl font-semibold text-cyan-300 mb-3">{item.title}</h4>
+                      <p className="text-gray-400">{item.desc}</p>
+                    </div>
+                  ))}
                 </div>
               </div>
 
-              {/* Divisor */}
               <div className="h-px bg-gradient-to-r from-transparent via-cyan-500/50 to-transparent"></div>
 
-              {/* Seção 4 */}
               <div className="space-y-4">
-                <h3 className="text-2xl font-bold text-cyan-400">Hoje</h3>
+                <h3 className="text-2xl font-bold text-cyan-400">{t.modal.section4.title}</h3>
                 <p className="text-gray-300 leading-relaxed text-lg">
-                  Hoje, a <span className="text-cyan-400 font-semibold">RenderLab</span> é reconhecida como uma das 
-                  empresas de edição mais versáteis do Brasil. Atendemos clientes de diversos segmentos, sempre com 
-                  o mesmo compromisso que tínhamos no início: entregar excelência e superar expectativas.
+                  {t.modal.section4.text}
                 </p>
               </div>
 
-              {/* CTA */}
               <div className="bg-gradient-to-r from-cyan-500/10 to-cyan-600/10 border border-cyan-500/30 rounded-2xl p-8 text-center">
-                <h3 className="text-2xl font-bold text-cyan-400 mb-4">Faça Parte da Nossa História</h3>
-                <p className="text-gray-300 mb-6">
-                  Estamos prontos para transformar seu próximo projeto em algo extraordinário.
-                </p>
+                <h3 className="text-2xl font-bold text-cyan-400 mb-4">{t.modal.cta.title}</h3>
+                <p className="text-gray-300 mb-6">{t.modal.cta.subtitle}</p>
                 <button
                   onClick={() => {
                     setShowModal(false);
@@ -232,10 +378,9 @@ Atualmente, quem chega até nós encontra uma equipe comprometida com a clareza 
                   }}
                   className="bg-gradient-to-r from-cyan-500 to-cyan-400 text-slate-950 px-8 py-4 rounded-full font-bold text-lg hover:shadow-lg hover:shadow-cyan-500/50 hover:scale-105 transition-all duration-300"
                 >
-                  Entre em Contato
+                  {t.modal.cta.button}
                 </button>
               </div>
-
             </div>
           </div>
         </div>
@@ -252,21 +397,20 @@ Atualmente, quem chega até nós encontra uma equipe comprometida com a clareza 
           <div className="inline-block">
             <div className="flex items-center gap-2 bg-cyan-500/10 border border-cyan-500/30 rounded-full px-6 py-2 mb-8">
               <Sparkles className="w-4 h-4 text-cyan-400" />
-              <span className="text-sm text-cyan-400 font-medium">A empresa de edição mais versátil do Brasil</span>
+              <span className="text-sm text-cyan-400 font-medium">{t.tagline}</span>
             </div>
           </div>
           
           <h2 className="text-6xl md:text-7xl font-bold leading-tight">
-            Transformamos{' '}
+            {t.hero.title1}{' '}
             <span className="bg-gradient-to-r from-cyan-400 via-cyan-300 to-cyan-500 bg-clip-text text-transparent animate-pulse">
-              ideias
+              {t.hero.title2}
             </span>
-            <br />em vídeos incríveis
+            <br />{t.hero.title3}
           </h2>
           
           <p className="text-xl text-gray-400 max-w-3xl mx-auto leading-relaxed">
-            Na <span className="text-cyan-400 font-semibold">RenderLab</span>, unimos criatividade, técnica e precisão para transformar 
-            vídeos comuns em obras audiovisuais que capturam atenção, comunicam emoção e elevam sua marca a outro nível.
+            {t.hero.description}
           </p>
 
           <div className="flex gap-4 justify-center pt-8">
@@ -274,13 +418,13 @@ Atualmente, quem chega até nós encontra uma equipe comprometida com a clareza 
               onClick={() => scrollToSection('contato')}
               className="bg-gradient-to-r from-cyan-500 to-cyan-400 text-slate-950 px-8 py-4 rounded-full font-bold text-lg hover:shadow-lg hover:shadow-cyan-500/50 hover:scale-105 transition-all duration-300"
             >
-              Solicitar Orçamento
+              {t.hero.cta1}
             </button>
             <button
               onClick={() => scrollToSection('portfolio')}
               className="border-2 border-cyan-500/50 text-cyan-400 px-8 py-4 rounded-full font-bold text-lg hover:bg-cyan-500/10 hover:border-cyan-400 transition-all duration-300"
             >
-              Ver Portfólio
+              {t.hero.cta2}
             </button>
           </div>
         </div>
@@ -296,29 +440,29 @@ Atualmente, quem chega até nós encontra uma equipe comprometida com a clareza 
         <div className="max-w-7xl w-full">
           <div className="text-center mb-16">
             <h3 className="text-5xl font-bold mb-4 bg-gradient-to-r from-cyan-400 to-cyan-200 bg-clip-text text-transparent">
-              Nossos Serviços
+              {t.services.title}
             </h3>
-            <p className="text-gray-400 text-lg">Soluções completas para suas necessidades audiovisuais</p>
+            <p className="text-gray-400 text-lg">{t.services.subtitle}</p>
           </div>
 
           <div className="grid md:grid-cols-3 gap-8">
             {[
               {
                 icon: Video,
-                title: 'Edição Profissional',
-                desc: 'Cortes precisos, transições fluidas e narrativa envolvente. Transformamos horas de conteúdo bruto em vídeos que prendem a atenção do início ao fim.',
+                title: t.services.service1.title,
+                desc: t.services.service1.desc,
                 color: 'from-cyan-500 to-blue-500'
               },
               {
                 icon: Palette,
-                title: 'Versatilidade',
-                desc: 'Edições em diferentes estilos, Engraçado? Empresarial? Informativo? você escolhe!',
+                title: t.services.service2.title,
+                desc: t.services.service2.desc,
                 color: 'from-purple-500 to-pink-500'
               },
               {
                 icon: Sparkles,
-                title: 'Motion Design',
-                desc: 'Animações sofisticadas, efeitos visuais impactantes e elementos gráficos que dão vida à sua marca e elevam o impacto do seu conteúdo.',
+                title: t.services.service3.title,
+                desc: t.services.service3.desc,
                 color: 'from-orange-500 to-yellow-500'
               }
             ].map((service, i) => (
@@ -355,9 +499,9 @@ Atualmente, quem chega até nós encontra uma equipe comprometida com a clareza 
         <div className="max-w-[1600px] w-full">
           <div className="text-center mb-16">
             <h3 className="text-5xl font-bold mb-4 bg-gradient-to-r from-cyan-400 to-cyan-200 bg-clip-text text-transparent">
-              Portfólio
+              {t.portfolio.title}
             </h3>
-            <p className="text-gray-400 text-lg">Veja nosso trabalho em ação</p>
+            <p className="text-gray-400 text-lg">{t.portfolio.subtitle}</p>
           </div>
 
           <div className="relative rounded-3xl overflow-hidden border-2 border-cyan-500/40 shadow-2xl shadow-cyan-500/20 hover:border-cyan-400/60 hover:shadow-cyan-500/40 transition-all duration-500 group">
@@ -385,9 +529,9 @@ Atualmente, quem chega até nós encontra uma equipe comprometida com a clareza 
         <div className="max-w-2xl w-full">
           <div className="text-center mb-12">
             <h3 className="text-5xl font-bold mb-4 bg-gradient-to-r from-cyan-400 to-cyan-200 bg-clip-text text-transparent">
-              Entre em Contato
+              {t.contact.title}
             </h3>
-            <p className="text-gray-400 text-lg">Vamos transformar sua visão em realidade</p>
+            <p className="text-gray-400 text-lg">{t.contact.subtitle}</p>
           </div>
 
           <div className="bg-slate-900/50 backdrop-blur-sm border border-cyan-500/20 rounded-3xl p-8 space-y-6">
@@ -395,7 +539,7 @@ Atualmente, quem chega até nós encontra uma equipe comprometida com a clareza 
               <User className="absolute left-4 top-4 w-5 h-5 text-cyan-400" />
               <input
                 type="text"
-                placeholder="Seu nome"
+                placeholder={t.contact.namePlaceholder}
                 value={formData.nome}
                 onChange={(e) => setFormData({ ...formData, nome: e.target.value })}
                 className="w-full bg-slate-950/50 border border-cyan-500/30 rounded-xl pl-12 pr-4 py-4 text-white placeholder-gray-500 focus:border-cyan-400 focus:outline-none focus:ring-2 focus:ring-cyan-400/20 transition-all"
@@ -407,7 +551,7 @@ Atualmente, quem chega até nós encontra uma equipe comprometida com a clareza 
               <Mail className="absolute left-4 top-4 w-5 h-5 text-cyan-400" />
               <input
                 type="email"
-                placeholder="Seu e-mail"
+                placeholder={t.contact.emailPlaceholder}
                 value={formData.email}
                 onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                 className="w-full bg-slate-950/50 border border-cyan-500/30 rounded-xl pl-12 pr-4 py-4 text-white placeholder-gray-500 focus:border-cyan-400 focus:outline-none focus:ring-2 focus:ring-cyan-400/20 transition-all"
@@ -418,7 +562,7 @@ Atualmente, quem chega até nós encontra uma equipe comprometida com a clareza 
             <div className="relative">
               <MessageSquare className="absolute left-4 top-4 w-5 h-5 text-cyan-400" />
               <textarea
-                placeholder="Sua mensagem"
+                placeholder={t.contact.messagePlaceholder}
                 value={formData.mensagem}
                 onChange={(e) => setFormData({ ...formData, mensagem: e.target.value })}
                 rows={5}
@@ -433,11 +577,11 @@ Atualmente, quem chega até nós encontra uma equipe comprometida com a clareza 
               className="w-full bg-gradient-to-r from-cyan-500 to-cyan-400 text-slate-950 py-4 rounded-xl font-bold text-lg hover:shadow-lg hover:shadow-cyan-500/50 hover:scale-[1.02] transition-all duration-300 flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {isSubmitting ? (
-                <>Enviando...</>
+                <>{t.contact.sending}</>
               ) : (
                 <>
                   <Send className="w-5 h-5" />
-                  Enviar Mensagem
+                  {t.contact.sendButton}
                 </>
               )}
             </button>
@@ -452,14 +596,14 @@ Atualmente, quem chega até nós encontra uma equipe comprometida com a clareza 
       >
         <MessageCircle className="w-7 h-7" />
         <span className="absolute right-full mr-4 top-1/2 -translate-y-1/2 bg-slate-900 text-white px-4 py-2 rounded-lg text-sm font-medium whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
-          Fale conosco no WhatsApp
+          {t.whatsapp}
         </span>
       </button>
 
       {/* FOOTER */}
       <footer className="border-t border-cyan-500/20 py-8 text-center text-gray-400 text-sm">
         <p>
-          © 2025 <span className="text-cyan-400 font-bold">RenderLab</span> — A empresa de edição mais versátil do Brasil
+          © 2025 <span className="text-cyan-400 font-bold">RenderLab</span> — {t.footer}
         </p>
       </footer>
 
